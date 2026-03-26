@@ -1,0 +1,41 @@
+services:
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - net1
+      - net2
+
+  nginx1:
+    image: nginx:latest
+    container_name: nginx1
+    ports:
+      - "8001:80"
+    volumes:
+      - nginx-config:/etc/nginx/conf.d:ro
+    networks:
+      - net1
+
+  nginx2:
+    image: nginx:latest
+    container_name: nginx2
+    ports:
+      - "8002:80"
+    volumes:
+      - nginx-config:/etc/nginx/conf.d:ro
+    networks:
+      - net2
+
+volumes:
+  nginx-config:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: './nginx-config'
+
+networks:
+  net1:
+  net2:
